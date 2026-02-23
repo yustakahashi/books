@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私の人生に欠かせない本たち</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --warm-white: #FFFDF9;
+    --charcoal: #2C2826;
+    --soft-brown: #6B5B4E;
+    --gold: #C4A76C;
+    --gold-light: #E8D5A8;
+    --pale-gold: #F5EDD8;
+    --muted-sage: #A8B09A;
+    --light-line: #E8E0D4;
+    --text-secondary: #8A7D72;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: linear-gradient(175deg, var(--warm-white) 0%, var(--cream) 40%, var(--pale-gold) 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 30%, rgba(196,167,108,0.08), transparent),
+      radial-gradient(ellipse 500px 500px at 80% 70%, rgba(168,176,154,0.06), transparent);
+    pointer-events: none;
+  }
+
+  .hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-weight: 300;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--soft-brown);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1.2s forwards;
+  }
+
+  .hero-number-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--text-secondary);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+
+  .scroll-hint span {
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto;
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ─── Intro ─── */
+  .intro {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .intro p {
+    font-size: 0.95rem;
+    line-height: 2.4;
+    color: var(--soft-brown);
+    letter-spacing: 0.05em;
+  }
+
+  .intro .signature {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  /* ─── Book List ─── */
+  .books {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  .book-item {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--light-line);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .book-item.visible { opacity: 1; transform: translateY(0); }
+  .book-item:last-child { border-bottom: none; }
+
+  .book-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .book-number::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold-light);
+    max-width: 60px;
+  }
+
+  .book-title {
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .book-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+
+  .book-essay {
+    font-size: 0.92rem;
+    line-height: 2.2;
+    color: var(--soft-brown);
+    letter-spacing: 0.03em;
+    max-width: 620px;
+  }
+
+  .book-essay p {
+    margin-bottom: 1rem;
+    text-indent: 1em;
+  }
+
+  .book-essay p:first-child { text-indent: 0; }
+  .book-essay p:last-child { margin-bottom: 0; }
+
+  .book-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--muted-sage);
+    padding: 0.3em 0;
+    border-bottom: 1px solid var(--muted-sage);
+    opacity: 0.7;
+  }
+
+  /* ─── Essay Link Section ─── */
+  .essay-link-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(to bottom, var(--cream), var(--pale-gold));
+  }
+
+  .essay-link-section .ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 2rem;
+    letter-spacing: 0.5em;
+  }
+
+  .essay-link-section p {
+    font-size: 0.9rem;
+    color: var(--soft-brown);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+    line-height: 2;
+  }
+
+  .essay-link {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--charcoal);
+    text-decoration: none;
+    padding: 0.8em 2.5em;
+    border: 1px solid var(--gold);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .essay-link::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; right: 100%; bottom: 0;
+    background: var(--gold-light);
+    transition: all 0.4s ease;
+    z-index: 0;
+  }
+
+  .essay-link:hover::before { left: 0; right: 0; }
+  .essay-link span { position: relative; z-index: 1; }
+
+  /* ─── Footer ─── */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.2em;
+  }
+
+  .footer .names {
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 600px) {
+    .book-item { padding: 2.8rem 0; }
+    .intro { padding: 4rem 1.5rem; }
+    .books { padding: 0 1.5rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-date">May 5, 2026 — Palace Hotel Tokyo</div>
+  <h1 class="hero-title">私の人生に欠かせない本たち</h1>
+  <p class="hero-subtitle">Books That Shaped My Life</p>
+  <div class="hero-number">15</div>
+  <div class="hero-number-label">BOOKS</div>
+  <div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- Intro -->
+<section class="intro">
+  <p>
+    本日は私たちの結婚式にご参列いただき、<br>
+    誠にありがとうございます。<br><br>
+    感謝の気持ちを込めて、<br>
+    私の人生を形づくった十五冊の本を<br>
+    ご紹介させてください。<br><br>
+    一冊一冊に、忘れられない出会いの記憶があります。<br>
+    どこかで手に取っていただけたら、<br>
+    これ以上嬉しいことはありません。
+  </p>
+  <div class="signature">髙橋 優輔</div>
+</section>
+
+<!-- Books -->
+<section class="books">
+
+  <!-- 1 -->
+  <article class="book-item">
+    <div class="book-number">01</div>
+    <h2 class="book-title">病いの語り</h2>
+    <div class="book-author">Arthur Kleinman — The Illness Narratives</div>
+    <div class="book-essay">
+      <p>医学部の学生実習の頃、ジュンク堂の四階をさまよい歩いていて、たまたま手に取った一冊だった。あの瞬間のことを、今でも明確に覚えている。</p>
+      <p>「病いは物語である」——その一文を読んだとき、雷に打たれたような気がした。病いというものが、検査値や診断名に還元されるものではなく、その人が生きてきた物語のなかで初めて意味を持つのだということ。そのことを、クラインマンはフィールドワークの記述を通じて、静かに、しかし揺るぎない確信をもって示していた。</p>
+      <p>この本をきっかけに、医療人類学の世界に足を踏み入れた。先輩の紹介で江口重幸先生と連絡を取り、時折食事をしながら話を聞いた。やがてボストンに留学し、クラインマン先生ご本人にもお会いすることができた。一冊の本が、ひとつの出会いを呼び、その出会いがまた次の出会いを呼ぶ。精神科医になろうと決めたきっかけを一冊だけ挙げるなら、間違いなくこの本だ。</p>
+    </div>
+    <span class="book-tag">医学・人類学</span>
+  </article>
+
+  <!-- 2 -->
+  <article class="book-item">
+    <div class="book-number">02</div>
+    <h2 class="book-title">落語の国の精神分析</h2>
+    <div class="book-author">藤山直樹</div>
+    <div class="book-essay">
+      <p>2014年2月25日。東大入試の現代文で、この本の文章に触れた。</p>
+      <p>落語の語りの構造のなかに精神分析的な力動を読み取る、その鮮やかな手つきに惹かれた。入試が終わった後にすぐ書店で買い求めて、夢中で読んだ。まさか、その後に一年にわたって著者のオフィスに通うことになるとは、あの試験会場では思いもしなかった。</p>
+      <p>日本語でこころについて考えるとはどういうことか。その問いの豊かさを教えてもらった本であり、同時に、ひとりの精神分析家との出会いの記憶でもある。入試の出題というかたちで出会い、やがてその著者のもとで学ぶことになるという巡り合わせは、いま振り返っても不思議な縁だと思う。精神科医としての自分の原型は、この出会いのなかで形づくられた。</p>
+    </div>
+    <span class="book-tag">精神分析</span>
+  </article>
+
+  <!-- 3 -->
+  <article class="book-item">
+    <div class="book-number">03</div>
+    <h2 class="book-title">臨床精神医学の方法</h2>
+    <div class="book-author">土居健郎</div>
+    <div class="book-essay">
+      <p>精神科医として生きていくうえで、立ち返るべき原点のような本である。</p>
+      <p>土居健郎は『「甘え」の構造』で広く知られているけれど、僕にとっては本書のほうがずっと大切だ。臨床における「方法」というものが、小手先の技法ではなく、患者と向き合う治療者の態度そのものに根ざしているのだということを、この本は繰り返し語りかけてくる。</p>
+      <p>研修医になりたての頃、目の前の患者さんに何をすべきかわからず途方に暮れたとき、何度もページを開いた。そしてそのたびに、まだ自分には読み切れていない何かがこの本のなかにあると感じて、また閉じた。こころを扱う仕事に就いて数年が経ったいまも、この本の手触りは変わらない。おそらく一生かけて読む本なのだと思う。精神科医になることの畏れと覚悟を、この本が静かに支えてくれている。</p>
+    </div>
+    <span class="book-tag">精神医学</span>
+  </article>
+
+  <!-- 4 -->
+  <article class="book-item">
+    <div class="book-number">04</div>
+    <h2 class="book-title">生きがいについて</h2>
+    <div class="book-author">神谷美恵子</div>
+    <div class="book-essay">
+      <p>中学の頃、学校のチャプレン室に通うようになった。東大の理系を出てから聖職者になったという変わった経歴のチャプレンで、その人の部屋の本棚にこの本はあった。ヴィクトール・フランクルの『夜と霧』とともに手に取り、以来ずっと枕元に置いている。悩みに満ちた思春期を生き抜くことができたのは、この二冊のおかげだと思っている。</p>
+      <p>神谷美恵子は、長島愛生園でハンセン病の患者たちと長い年月を過ごした医師だった。人がなぜ生きるのかという問いに、彼女は病む人々のそばに身を置きながら向き合い続けた。その後僕は東村山のハンセン病資料館に何度か足を運んだ。社会から隔離された人々がそれでもなお生きた証を見つめることは、神谷美恵子が問い続けたことの重みを、身体で感じるための巡礼のようなものだった。</p>
+      <p>大学に入ってからもこの本はずっと手元にあった。駒場のキャンパスを歩きながら、鞄のなかにこの本が入っていることが、ひとつの安心だった。医師であり、詩人でもあった神谷の眼差しは、臨床の現場で患者さんと向き合うたびに胸のうちに甦ってくる。精神科医となることを初めて意識したのも、この本を読んでいた頃だった。生きがいとは何かと問われたとき、答えを持っているわけではない。ただ、この本が僕のなかに残した問いの感触だけは、消えずにある。</p>
+    </div>
+    <span class="book-tag">哲学・医学</span>
+  </article>
+
+  <!-- 5 -->
+  <article class="book-item">
+    <div class="book-number">05</div>
+    <h2 class="book-title">カラマーゾフの兄弟</h2>
+    <div class="book-author">Фёдор Достоевский — Fyodor Dostoevsky</div>
+    <div class="book-essay">
+      <p>数年に一度、読み返す。大審問官、ミーチャの情熱、イワンの懊悩——読む者それぞれに好きなシーンがあるだろう。</p>
+      <p>僕はゾシマ長老の死後、アリョーシャが啓示に触れて、夜の闇のなかを駆け出していくあの場面が好きだ。星空の下で大地に接吻するあの瞬間に、何度救われたかわからない。</p>
+      <p>二十歳の冬、駒場の部屋で中巻を読んでいた朝のことを思い出す。窓の外には冷たい雨が降っていて、本の向こうに途方もなく広い世界が開けていくような感覚があった。駒場では小林康夫先生のフランス現代哲学や、山田広昭先生の精神分析学の授業を受けていた頃で、ドストエフスキーの問いが講義の内容と共鳴して、頭のなかが騒がしかった。ドストエフスキーの恐ろしいところは、読むたびに自分が変わっているから、同じ文章がまったく違って見えることだと思う。</p>
+    </div>
+    <span class="book-tag">文学</span>
+  </article>
+
+  <!-- 6 -->
+  <article class="book-item">
+    <div class="book-number">06</div>
+    <h2 class="book-title">象の消滅</h2>
+    <div class="book-author">村上春樹 — The Elephant Vanishes</div>
+    <div class="book-essay">
+      <p>村上春樹に手を出したのは遅い。十七歳になった頃に、近くの古本屋で、できたてのカスタードクリームのような色をしたこの本を買った。以来、夢中になってすべての作品を読んだ。一番好きな長編は『海辺のカフカ』である。</p>
+      <p>ただ、この短編集の魅力は何者にも代えがたい。日常のすぐ隣にある奇妙な裂け目を、村上春樹は驚くほど静かな筆致で描いてみせる。象が消える、という出来事を前にしたときの、あの不思議な温度の低さ。現実が微かにずれる感覚。それは高校生の僕にとって、小説を読むとはどういうことかを教えてくれた原体験だった。</p>
+      <p>あの古本屋で、もしこの本を手に取らなかったら、僕の読書はまったく違ったものになっていただろう。高校の図書室で、科学オリンピックの勉強の合間に小説を読みふけった日々の入り口は、この一冊だった。</p>
+    </div>
+    <span class="book-tag">小説</span>
+  </article>
+
+  <!-- 7 -->
+  <article class="book-item">
+    <div class="book-number">07</div>
+    <h2 class="book-title">号泣する準備はできていた</h2>
+    <div class="book-author">江國香織</div>
+    <div class="book-essay">
+      <p>初めてまともに読んだ小説。それがこの本だった。</p>
+      <p>何かに深く触れることの怖さと美しさを、この短編集がはじめて教えてくれた。江國香織の文章には、感情の輪郭をぎりぎりまで研ぎ澄ませたような繊細さがある。タイトルそのものが、ひとつの詩のようだと思った。号泣する準備はできていた——そう口に出すだけで、胸のどこかが震える。</p>
+      <p>物語を読むということが、自分の人生を根底から変えうるのだと気づいた、最初の体験だった。それまで本といえば図鑑や数学の本ばかりだった少年が、初めて人間の感情というものに触れた瞬間だったのかもしれない。</p>
+    </div>
+    <span class="book-tag">小説</span>
+  </article>
+
+  <!-- 8 -->
+  <article class="book-item">
+    <div class="book-number">08</div>
+    <h2 class="book-title">重力と恩寵</h2>
+    <div class="book-author">Simone Weil — La Pesanteur et la Grâce</div>
+    <div class="book-essay">
+      <p>重力に引かれるこの世界のなかで、恩寵だけが人を上へと導く。ヴェイユのその直観は、高校生の僕にとって、ほとんど啓示のようなものだった。</p>
+      <p>高校時代にこの本にのめり込んだ。食事も質素にし、ヴェイユの生き方そのものに近づこうとしていた時期がある。彼女の断章は、時に難解で、時に透明で、いつも胸を刺す。信仰と知性が同居するその言葉は、祈りに似ている。一度に多くを読めないのだ。あまりにまっすぐに、魂のことを語るから。</p>
+      <p>大学に入ってからも、この本はいつも鞄に入れていた。駒場のベンチで、夜の自室で、数行だけ読んでは閉じた。そして一年生の冬、小林康夫先生の現代哲学の授業の最終レポートで、「生にとって誠実さとはなにか」という問いを立てた。自分の実存を貫く形容詞を見つけたいと思った。そのとき僕は、ヴェイユのことを書いた。彼女は神に対して誠実であるために、自ら全てを剥ぎ取られることをその生涯で選んだ、と。ゆらぎを剥ぎ取ることでながれだけを見つめる——それが彼女のスタンスだった。彼女はそれを実行した点で貴い。私の知るなかで、最も誠実な生き方であった、と十九歳の僕は書いた。</p>
+      <p>あれから十年が経った。いまも「誠実さとは何か」という問いは、形を変えながら僕のなかに残っている。精神科医として患者さんの前に座るとき、ヴェイユの言葉がふと頭をよぎることがある。彼女がわずか三十四年の生涯で書き残した断章が、時を超えていまも鳴り続けている。自分にとってキリスト教の信仰を考える入り口になった本でもある。</p>
+    </div>
+    <span class="book-tag">哲学・信仰</span>
+  </article>
+
+  <!-- 9 -->
+  <article class="book-item">
+    <div class="book-number">09</div>
+    <h2 class="book-title">終わりと始まり</h2>
+    <div class="book-author">Wisława Szymborska</div>
+    <div class="book-essay">
+      <p>池澤夏樹が「春を恨んだりしない」について書いていたのをきっかけに手に取った。</p>
+      <p>シンボルスカの詩は、世界をほんの少しだけ傾けて見せてくれる。その傾きのなかに、驚きと慰めが同時にある。大きな声を出すわけではない。静かに、しかし決定的な角度から、あたりまえに思えていたことの不思議さを差し出してくる。</p>
+      <p>詩を読む喜びというものが、何か壮大な感動とはかぎらなくて、むしろ日常のなかでふと立ち止まる瞬間にあるのだということを、この詩人から学んだ。世界がこんなにも不思議であることを、忙しい臨床の日々のなかで僕はときどき忘れてしまう。忘れかけたときに開く本だ。シンボルスカの詩の前では、誰もが初心者に戻れる。</p>
+    </div>
+    <span class="book-tag">詩</span>
+  </article>
+
+  <!-- 10 -->
+  <article class="book-item">
+    <div class="book-number">10</div>
+    <h2 class="book-title">一つ星イタリアンの<br><span style="font-size: 0.78em; font-weight: 400;">ミニマル最高パスタ</span></h2>
+    <div class="book-author">小倉知巳</div>
+    <div class="book-essay">
+      <p>この本のレシピは何度作ったかわからない。</p>
+      <p>料理は生活であり、生活は人生の基盤である。一人暮らしを始めてから、食事を作ることが自分を保つための大切な時間になった。当直明けで疲れ果てた朝も、パスタを茹でてソースを合わせるという行為だけは、不思議と手が動いた。小倉知巳のレシピには、一流の料理人が考え抜いた合理性と、家庭の台所でも再現できる懐の深さが同居している。</p>
+      <p>パスタを茹でる湯が沸くのを待つ数分間、ぼんやりと鍋を眺める。そのシンプルな時間のなかに、丁寧に生きるということの意味が透けて見える。十五冊のなかで唯一の料理本だけれど、この本がなかったら日々の生活はずいぶん殺風景なものになっていたと思う。</p>
+    </div>
+    <span class="book-tag">料理</span>
+  </article>
+
+  <!-- 11 -->
+  <article class="book-item">
+    <div class="book-number">11</div>
+    <h2 class="book-title">ド・ラ・カルト<br><span style="font-size: 0.75em; font-weight: 400;">ドラえもん通の本</span></h2>
+    <div class="book-author">藤子・F・不二雄</div>
+    <div class="book-essay">
+      <p>ドラえもんを深く愛する者にとっての聖典のような本だ。</p>
+      <p>子どもの頃の僕は、あまり外で遊ばず、本を読んだり砂場で蟻を観察したりしているような子どもだった。ドラえもんの単行本は何度も何度も読み返した。この本に出会ったとき、ひとつの作品をとことん愛するということの豊かさを知った。道具のカタログ、エピソードの考察、キャラクターの系譜——遊び心と偏愛が詰まった一冊だ。</p>
+      <p>大人になってから読み返すと、藤子・F・不二雄というひとりの作家の途方もない想像力と、人間に対する深い優しさに改めて気づく。子どもの頃の自分に手を振ってくれるような、なつかしい温かさがある。あの頃の静かな時間が、いまの自分のどこかにまだ生きている気がする。</p>
+    </div>
+    <span class="book-tag">漫画・カルチャー</span>
+  </article>
+
+  <!-- 12 -->
+  <article class="book-item">
+    <div class="book-number">12</div>
+    <h2 class="book-title">私にとっての20世紀</h2>
+    <div class="book-author">加藤周一</div>
+    <div class="book-essay">
+      <p>加藤周一はずっと読んでいた。出会いは中学二年生の頃だった。何気なく開いた新聞の一面に、数ヶ月前に世を去った「知の巨人」の自選集の発刊を知らせる広告があった。その響きに惹かれて学校の図書館にあった著作を紐解いたのが始まりだった。</p>
+      <p>鮮烈な経験だった。明瞭で精緻な文体。人生に意義を与える手段としての文学の魅力に気づくのに十分だった。それから貪るように彼の本を読んだ。『羊の歌』『日本文学史序説』を手始めに、入手できたほとんど全ての著作を読んだ。無心に読み進めるほど世界の地平が広がっていく感覚があった。一年半かけて読み切ったときには、自選集も全巻出揃っていた。</p>
+      <p>加藤周一は東大医学部の卒業生でもあった。医師であり文筆家であるという生き方が、この世界に存在しうるのだということを、彼が教えてくれた。彼の母校である東京大学に進学し、人間を見つめるために医学を修めること——それが人生の課題として浮かんだのは、あの頃だった。森鷗外、木下杢太郎、安部公房、加賀乙彦——東大の医学部からはたくさんの文筆家が出ている。そのことを後に知ったとき、加藤から始まった糸がひとつの系譜につながっていく感覚があった。</p>
+      <p>彼は一度限りの経験、すなわち文学的なものを愛した人だった。同時に、亡くなった者たちの声に対して誠実であり続けた人でもあった。戦争で亡くなった親友を六十三年間意識し、死に至るまで反戦を訴えた。非専門の専門家であることを望み、普遍性を志向しながら、あくまで個別性から浮つくことがなかった。加藤の文章を読んでいると、ものを考えるとはこういうことなのだ、と背筋が伸びる。同時に、考え続けることのなかにある孤独のようなものにも触れる。その孤独を恐れないことが、誠実さというものなのかもしれない。</p>
+      <p>かつて鉄門だよりの編集後記にこう書いた——「彼が戦時中に日々通い、時折空を見上げたであろう銀杏並木は今も毎年芽を吹き、茂り、美しく黄葉している」。巨人の背中はまだ遠い。同じ道を歩むとも限らない。しかし、一人ひとりとの出会いが社会に目的を与えるのだという、加藤が信じたことを、僕もまた信じている。</p>
+    </div>
+    <span class="book-tag">評論・随筆</span>
+  </article>
+
+  <!-- 13 -->
+  <article class="book-item">
+    <div class="book-number">13</div>
+    <h2 class="book-title">こすずめの冒険</h2>
+    <div class="book-author">Ruth Ainsworth — 石井桃子 訳</div>
+    <div class="book-essay">
+      <p>幼い頃に、母が読んでくれた絵本。すべての読書体験は、ここから始まっている。</p>
+      <p>小さなすずめが、巣を離れて広い世界へ飛び出していく物語。途中で怖い思いもするけれど、最後にはお母さんのもとに帰ってくる。母は、子育てに全力を注いでくれた人だった。母の声とともに、最初の冒険がはじまった。</p>
+      <p>絵本の細部はもうよく覚えていない。けれど、母の膝の上で聞いた物語の温もりは、身体のどこかに染みついている。自分にとって読書とは、つまるところ、あの温もりに何度でも立ち返ることなのかもしれない。この十五冊のすべてが、母が開いてくれたあの最初のページの延長線上にある。</p>
+    </div>
+    <span class="book-tag">絵本</span>
+  </article>
+
+  <!-- 14 -->
+  <article class="book-item">
+    <div class="book-number">14</div>
+    <h2 class="book-title">数の悪魔</h2>
+    <div class="book-author">Hans Magnus Enzensberger</div>
+    <div class="book-essay">
+      <p>小学校のとき、先生が教えてくれた本だ。</p>
+      <p>小学二年から五年まで担任だった先生は厳しいことで有名な人だったけれど、三年生の頃に「算数の才能がある」と言ってくれた。その言葉を信じて、この本を入り口に数学の世界にのめり込んだ。矢野健太郎の本をたくさん読み、東大の先輩が家庭教師として週に一回、五、六時間も付き合ってくれて、中学二年までに高校数学を終えた。</p>
+      <p>数学が大好きになった。それは、大学で理科三類に進んだ遠因でもあるし、いま研究で統計や機械学習を扱うことの遥かな原点でもある。一冊の本が、人生の方向を静かに、しかし決定的に変えてしまうことがある。先生のあの一言がなかったら、僕は今ここにいなかっただろう。この本は、そのことの証明のような存在だ。</p>
+    </div>
+    <span class="book-tag">数学</span>
+  </article>
+
+  <!-- 15 — placeholder -->
+  <article class="book-item">
+    <div class="book-number">15</div>
+    <h2 class="book-title" style="color: var(--gold-light);">——</h2>
+    <div class="book-essay">
+      <p style="color: var(--gold-light); font-style: italic;">最後の一冊は、まだこれから。</p>
+    </div>
+  </article>
+
+</section>
+
+<!-- Essay Link -->
+<section class="essay-link-section">
+  <div class="ornament">✦ ✦ ✦</div>
+  <p>
+    これらの本にまつわるエッセイを<br>
+    もう少し詳しく書いています。<br>
+    よろしければ、ご覧ください。
+  </p>
+  <a href="#" class="essay-link"><span>エッセイ集を読む →</span></a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="names">Yusuke & Haruka</div>
+  <div>May 5, 2026</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  document.querySelectorAll('.book-item').forEach(item => {
+    observer.observe(item);
+  });
+</script>
+
+</body>
+</html>
